@@ -1,0 +1,63 @@
+#jokenpo
+from random import randint
+from colorama import init, Fore, Style
+from time import sleep
+init(autoreset=True)
+
+empate, vitoria, derrota = 0, 0, 0
+
+while True:
+    bot = randint(1, 3)
+    if bot == 1:
+        botefr = "pedra"
+    elif bot == 2:
+        botefr = "papel"
+    else:
+        botefr = "tesoura"
+    
+    print("__" * 20)
+    print(f"1- pedra\n2- papel\n3- tesoura")
+    
+    while True:
+        player = int(input(f"{Fore.CYAN}qual a sua escolha?{Fore.RESET} "))
+        if player in (1, 2, 3):
+            break
+    
+    print("jo")
+    sleep(0.2)
+    print("ken")
+    sleep(0.2)
+    print("po!")
+    print(f"{Style.DIM}hmmm eu escolho {botefr}")
+    
+    if player == bot:
+        print("empate!")
+        empate += 1
+    elif player == 1 and bot == 3:
+        print("voce venceu!")
+        vitoria += 1
+    elif player == 2 and bot == 1:
+        print("voce venceu!")
+        vitoria += 1
+    elif player == 3 and bot == 2:
+        print("voce venceu!")
+        vitoria += 1
+    else:
+        print("voce perdeu")
+        derrota += 1
+    
+    while True:
+        conf = input("Quer continuar jogando? [S/N] ").upper().strip()[0]
+        if conf in ("S", "N"):
+            break
+    
+    print("__" * 20)
+    if conf == "N":
+        break
+
+if vitoria > 0:
+    print(f"voce venceu {Fore.GREEN}{vitoria}{Fore.RESET} vezes")
+if empate > 0:
+    print(f"voce e a maquina empataram {Fore.YELLOW}{empate}{Fore.RESET} vezes")
+if derrota > 0:
+    print(f"voce perdeu {Fore.RED}{derrota}{Fore.RESET} vezes")
